@@ -1,4 +1,4 @@
-// Learnspot v160: network-only worker, no stale application cache.
+// Learnspot v162: network-only worker, no stale application cache.
 self.addEventListener('message', event => {
   if (event.data === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
 });
