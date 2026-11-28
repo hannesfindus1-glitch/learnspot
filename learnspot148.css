@@ -336,3 +336,15 @@ body.rm148 *,body.rm148 *::before,body.rm148 *::after{animation-duration:1ms!imp
 @keyframes dialog149{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.methodBody149,.methodBody149>dl,.methodToggle149::after{transition:none!important}#app .stack148>button{translate:none!important}}
 body.rm148 .methodBody149,body.rm148 .methodBody149>dl,body.rm148 .methodToggle149::after{transition:none!important}body.rm148 #app .stack148>button{translate:none!important}
+
+/* v151: custom tour switch and focus scrolling without native scrollbar */
+#tour148 .toff148{position:relative;gap:9px;min-height:36px;line-height:1.35}
+#tour148 .toff148 input{position:absolute;opacity:0;width:36px!important;height:22px!important;left:0;top:50%;transform:translateY(-50%);cursor:pointer}
+#tour148 .tourSwitch151{display:inline-block;position:relative;flex:0 0 36px;height:22px;border-radius:20px;background:#303238;border:1px solid #555861;box-sizing:border-box;transition:background .2s,border-color .2s;pointer-events:none}
+#tour148 .tourSwitch151::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#aeb1b9;transition:transform .2s,background .2s}
+#tour148 .toff148 input:checked+.tourSwitch151{background:#f1f2f4;border-color:#f1f2f4}
+#tour148 .toff148 input:checked+.tourSwitch151::after{transform:translateX(14px);background:#202227}
+#tour148 .toff148 input:focus-visible+.tourSwitch151{outline:2px solid #fff;outline-offset:3px}
+#app .stack148{scrollbar-width:none!important;-ms-overflow-style:none}
+#app .stack148::-webkit-scrollbar{display:none!important;width:0;height:0}
+@media(prefers-reduced-motion:reduce){#tour148 .tourSwitch151,#tour148 .tourSwitch151::after{transition:none}}
