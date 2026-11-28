@@ -311,3 +311,28 @@ body.rm148 *,body.rm148 *::before,body.rm148 *::after{animation-duration:1ms!imp
 #tour148 .toff148 input{width:18px!important;height:18px;min-height:0;flex:none;margin:0;accent-color:#e9ecf2}
 /* Mobil: XP-Anzeige als kompakter Chip oben links statt schwebend über Inhalten */
 @media (max-width:760px){#xpDock114{position:fixed!important;top:10px!important;left:12px!important;right:auto!important;bottom:auto!important;width:auto!important;min-width:0!important;padding:4px 10px 4px 4px!important;border-radius:999px!important;gap:6px;z-index:40}#xpDock114 .xpt148 b{font-size:.75rem}#xpDock114 .xpt148 small{display:none}#xpDock114 .lvl148{width:26px!important;height:26px!important}#xpDock114::after,#xpDock114 i{display:none}main#app{padding-top:calc(54px + env(safe-area-inset-top))!important}}
+
+/* v149 – readable focus cards, animated exclusive accordion, quieter headers */
+#app .lab129{min-width:0;grid-template-columns:minmax(0,1fr)}
+#app .stack148{min-width:0;max-width:100%;box-sizing:border-box;gap:12px!important;padding:12px 4px 16px!important;overflow-x:auto;overflow-y:hidden;scroll-padding-inline:4px;scrollbar-width:thin;scrollbar-color:var(--edge2) transparent}
+#app .stack148>button{flex:0 0 200px;min-width:0;margin-left:0!important;min-height:185px;white-space:normal;overflow-wrap:anywhere;box-shadow:none;transform:none!important;scroll-snap-align:start;transition:background .2s,border-color .2s,box-shadow .2s,translate .2s}
+#app .stack148>button:last-child{flex-basis:210px;margin-right:4px}
+#app .stack148>button:is(:hover,:focus-visible){translate:0 -3px;box-shadow:0 6px 14px #0002}
+#app .stack148>button.on{translate:0 -2px}
+#app .stack148>button b,#app .stack148>button small{white-space:normal;max-width:100%;overflow:visible;text-overflow:clip}
+.fintro148 .methodEntry149{border:1px solid var(--edge);border-radius:14px;padding:0 14px;background:var(--surf1);transition:border-color .22s,background .22s}
+.fintro148 .methodEntry149.expanded149{border-color:var(--edge2)}
+.fintro148 .methodToggle149{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 12px;align-items:center;gap:10px;text-align:left;width:100%;min-height:54px;border:0!important;background:transparent!important;padding:10px 0!important;color:var(--ink)}
+.fintro148 .methodToggle149 span{color:var(--mute);font-size:.82rem;text-align:right;overflow-wrap:anywhere}
+.fintro148 .methodToggle149::after{content:'';width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .25s var(--ease148)}
+.fintro148 .expanded149 .methodToggle149::after{transform:rotate(225deg)}
+.methodBody149{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s var(--ease148),opacity .22s ease}
+.methodBody149>dl{min-height:0;overflow:hidden;margin:0!important;padding:0;transition:padding .32s var(--ease148)}
+.expanded149 .methodBody149{grid-template-rows:1fr;opacity:1}
+.expanded149 .methodBody149>dl{padding-bottom:14px}
+#app .banner148,#app .libhero148{min-height:0;padding:14px 0;margin-bottom:18px;border:0;border-radius:0;background:none;box-shadow:none}
+#app .banner148::before,#app .banner148::after,.bart148,.visual67art{display:none!important}
+@media(prefers-reduced-motion:no-preference){body:not(.rm148) #app :is(button,.card,.sets148>*,.quick148>*){transition-property:background-color,border-color,box-shadow,translate,opacity;transition-duration:180ms;transition-timing-function:var(--ease148)}body:not(.rm148) #app button:not(:disabled):active{translate:0 1px}body:not(.rm148) #app :is(.quick148>*,.sets148>*):hover{translate:0 -2px}body:not(.rm148) dialog[open].fintro148{animation:dialog149 .24s var(--ease148) both}}
+@keyframes dialog149{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.methodBody149,.methodBody149>dl,.methodToggle149::after{transition:none!important}#app .stack148>button{translate:none!important}}
+body.rm148 .methodBody149,body.rm148 .methodBody149>dl,body.rm148 .methodToggle149::after{transition:none!important}body.rm148 #app .stack148>button{translate:none!important}

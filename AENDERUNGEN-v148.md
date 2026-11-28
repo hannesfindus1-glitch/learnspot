@@ -205,3 +205,8 @@ Mit dem Datenstand eines Neunutzers: alle bis auf eine bestanden. Das Fokus-Intr
 - Chat-Funktion und Benachrichtigungen.
 - Themes und Profilbild/Banner.
 - Datenexport und Löschen des Kontos.
+
+## v149
+- Fokus-Karten ohne Überlappung, vollständige Beschriftung und Scrollposition.
+- Exklusives animiertes Methoden-Akkordeon.
+- Dekorative Headergrafiken entfernt; dezente UI-Animationen mit Reduced Motion.

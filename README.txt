@@ -7,3 +7,5 @@ V119: Genesis neu geordnet (Kristall kleiner), Skill-Tree-Texte zoombar mit „S
 V120: setup-profile119.sql einmal im Supabase SQL Editor ausführen (Profilkarten und Sichtbarkeit für Freunde).
 
 V148: Überarbeitung (Einführung, XP/Level zentral, Genesis/Prestige entfernt, neue Heute-/Fächer-/Üben-/Exam-Lab-Ansichten, Schwarzes Loch im Note Universe). Kein SQL-Update nötig. genesis116.js wird nicht mehr geladen. Details: AENDERUNGEN-v148.md
+
+V150: Fokus-Navigation meldet den Ansichtswechsel an die Einführung; Weiter-Schaltfläche prüft zusätzlich die Zielansicht. Kein SQL-Update nötig.
