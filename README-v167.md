@@ -1,0 +1,2 @@
+# v167 – Interaktionsstabilität
+Spotlight-Hintergrund fängt keine Eingaben mehr ab; Tour-Layout auf ca. 8 Aktualisierungen/s begrenzt. Tour-Abbruch räumt Listener auf. Verwaiste Dropdown-Dialoge werden nach Render geschlossen. Select-Observer verarbeitet nur neu hinzugefügte Elemente. Freunde-Observer wird bei erneutem Render ersetzt. Shift+Escape schließt Overlays als Notfallhilfe. Keine Datenbankänderungen. Syntax und Archiv geprüft; echte Browser-/Accounttests nicht abgeschlossen.
