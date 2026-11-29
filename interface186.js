@@ -179,28 +179,9 @@
     const mouths=['M7 16q5-6 10 0','M8 15q4-3 8 0','M8 15h8','M7 14q5 5 10 0','M7 13q5 8 10 0'];
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M8 9h.3M15.7 9h.3" stroke-width="2.6"/><path d="'+mouths[i]+'"/></svg>';
   }
-  // The browser composites three independent ribbons. Their geometry is painted once.
   function livingField(host){
-    const ns='http://www.w3.org/2000/svg';
-    const svg=document.createElementNS(ns,'svg');
-    svg.setAttribute('viewBox','0 0 1200 480');
-    svg.setAttribute('preserveAspectRatio','none');
-    svg.classList.add('field188');
-    ['#a4d8c4','#bda2d6','#d6c7cf'].forEach((color,band)=>{
-      const group=document.createElementNS(ns,'g');
-      for(let strand=0;strand<26;strand++){
-        const u=strand/25-.5,points=[];
-        for(let j=0;j<=80;j++){
-          const x=j/80;
-          const y=.48+.17*Math.sin(x*8+band*.64)+.13*Math.cos(x*4+band*.8)+u*(.11+.25*Math.sin(x*10+band));
-          points.push((j?'L':'M')+(1200*x).toFixed(1)+' '+(480*y).toFixed(1));
-        }
-        const path=document.createElementNS(ns,'path');
-        path.setAttribute('d',points.join(' '));group.append(path);
-      }
-      group.setAttribute('stroke',color);group.setAttribute('fill','none');svg.append(group);
-    });
-    host.append(svg);
+    host.classList.add('nebula189');
+    host.append(el('div','cloud189'),el('div','dust189'));
   }
   function makeHero(root) {
     const hero=root.querySelector('.greet148');
@@ -397,7 +378,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v188';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v189';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });
