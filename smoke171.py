@@ -1,0 +1,22 @@
+from playwright.sync_api import sync_playwright
+from bs4 import BeautifulSoup
+from pathlib import Path
+import os, base64
+os.chdir(Path(__file__).resolve().parent.parent)
+soup=BeautifulSoup(open('index.html').read(),'html.parser')
+base=soup.new_tag('base',href='http://learnspot.test/');soup.head.insert(0,base)
+for tag in soup.find_all('script',src=True):
+ src=tag['src'];tag.attrs={};tag.string=open(src).read() if src.startswith('./') else ''
+for tag in soup.find_all('link',rel='stylesheet'):
+ href=tag.get('href','');
+ if href.startswith('./'):
+  t=soup.new_tag('style');t.string=open(href).read();tag.replace_with(t)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=b.new_page(viewport={'width':1280,'height':850});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_default_timeout(5000)
+ def assets(route):
+  f=Path('assets')/route.request.url.split('/')[-1];route.fulfill(path=str(f),content_type='image/png' if f.suffix=='.png' else 'image/jpeg') if f.exists() else route.abort()
+ page.route('http://learnspot.test/assets/**',assets);page.set_content(str(soup),wait_until='domcontentloaded');page.wait_for_timeout(250)
+ page.evaluate('''()=>{accountReady=true;accountUser={id:'test-user',user_metadata:{name:'Alex'}};S.onboarded=true;S.settings.focusIntro148=true;S.settings.tour148Seen=true;S.settings.tour148='done';S.settings.tour147Seen=true;S.subjects=[{id:'soc',name:'Sozialkunde',notes:[{id:'n1',t:'Gesetzgebung',txt:'Bundestag',ts:Date.now(),tags:['Politik']},{id:'n2',t:'Bundesrat',txt:'Mitwirkung',tags:['Politik']}],cards:[{q:'Wer beschließt Gesetze?',a:'Bundestag'}],level:'GK'},{id:'mat',name:'Mathematik',notes:[{id:'n3',t:'Analysis',txt:'Ableitungen',ts:Date.now()}],cards:[],level:'LK'},{id:'his',name:'Geschichte',notes:[{id:'n4',t:'Weimar',txt:'Republik'}],cards:[],level:'GK'}];S.globalNotes=[{id:'g1',title:'Projekt',text:'Notiz',created:Date.now()}];S.globalLinks=[];queueSync=()=>{};go('map')}''')
+ page.locator('#boot165').wait_for(state='detached',timeout=12000);page.wait_for_timeout(900);assert page.locator('#uc134').is_visible();page.locator('#u134').screenshot(path='/mnt/data/Universe-v171-Vorschau.png');print('errors after rendering:',errors)
+ page.locator('#in171').click();assert 'gone171' in page.locator('#intro171').get_attribute('class');page.locator('#reset171').click();assert 'gone171' not in page.locator('#intro171').get_attribute('class');page.locator('#gk171').click();assert page.locator('#gk171').get_attribute('aria-pressed')=='true';page.locator('#reset171').click();page.locator('#home171').click();assert page.locator('.metrics171').is_visible();page.locator('#u134').screenshot(path='/mnt/data/Universe-v171-Dashboard.png');page.get_by_role('searchbox').fill('Gesetzgebung');page.locator('.result171').filter(has_text='Gesetzgebung').click();assert page.locator('.detail171 h2').inner_text()=='Gesetzgebung';assert page.locator('.detail171').get_by_text('Bundesrat',exact=False).count()>0;page.locator('.close171').click();page.locator('#pages171').click();page.get_by_role('button',name='Leistungskurse',exact=True).last.click();assert page.locator('.result171').filter(has_text='Analysis').count()==1;assert page.locator('.result171').filter(has_text='Gesetzgebung').count()==0;page.locator('.close171').click();page.locator('#settings171').click();page.get_by_text('Sternschnuppen',exact=True).click();page.locator('.close171').click();page.locator('#spin171').click();page.locator('#reset171').click();page.mouse.move(550,500);page.mouse.down();page.mouse.move(650,530,steps=8);page.mouse.up();page.mouse.wheel(0,-200);assert 'gone171' in page.locator('#intro171').get_attribute('class');page.locator('#reset171').click();page.evaluate("go('focus')");assert page.locator('.selector168').is_visible();page.evaluate("go('map')");page.locator('#home171').click();page.locator('.close171').click();assert not errors,errors
+ page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(450);page.locator('#reset171').click();page.locator('#u134').screenshot(path='/tmp/universe171mobile.png');page.locator('#pages171').click();page.get_by_role('searchbox').fill('Analysis');page.locator('.result171').filter(has_text='Analysis').click();assert page.locator('.detail171 h2').inner_text()=='Analysis';page.locator('.close171').click();page.locator('#spin171').click();assert not errors,errors;print('PASS desktop + mobile viewport, no pageerror');b.close()
