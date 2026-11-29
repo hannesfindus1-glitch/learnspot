@@ -1,4 +1,4 @@
-// Learnspot v167 interaction fixes
+// Learnspot v168 premium learning and interaction fixes
 // Learnspot v162: network-only worker, no stale application cache.
 self.addEventListener('message', event => {
   if (event.data === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
