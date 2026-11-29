@@ -186,9 +186,9 @@ var STEPS=[
  {id:'today',nav:'home',route:'home',title:'Heute und Lernplan',navText:'Hier startest du jeden Lerntag. Klicke auf „Heute“.',target:'#plan148',fallback:'#app h1',text:'Dein Lernplan zeigt den nächsten sinnvollen Schritt. Er entsteht aus fälligen Karten, Prüfungsterminen und offenen Themen. Mit „Starten“ geht es sofort los.'},
  {id:'subjects',nav:'subjects',route:'subjects',title:'Fächer und Materialien',navText:'Alle Unterlagen liegen in deinen Fächern. Klicke auf „Fächer“.',target:'.subjects148,.today-subjects,#app .grid',fallback:'#app .addsub148,#app h1',text:'Jedes Fach enthält Themenordner und darin Notizen, Fotos, PDFs und Karteikarten. Öffne ein Fach und nutze „+ Material“, um etwas hinzuzufügen.'},
  {id:'practice',nav:'review',route:'practice',title:'Üben',navText:'Klicke auf „Üben“.',target:'#rec148',fallback:'#app h1',text:'Hier steht, was du jetzt wiederholen solltest – mit Fach, Thema und Grund. Ein Klick auf „Jetzt üben“ startet die passenden Karten.'},
- {id:'focus',nav:'focus',route:'focus',title:'Fokus',navText:'Klicke auf „Fokus“.',target:'.methods129',fallback:'#app h1',text:'Wähle eine Lernmethode wie Pomodoro oder Active Recall. Learnspot führt dich durch die Phasen und zählt deine Lernzeit.'},
- {id:'skills',nav:'skill99',route:'skill99',title:'Skill Trees',navText:'Klicke auf „Skill Trees“.',target:'.subjects109',fallback:'#app h1',text:'Skill Trees zerlegen Themen in kleine Fähigkeiten. Du lernst, beantwortest eine Frage und schaltest so den nächsten Schritt frei.'},
- {id:'universe',nav:'map',route:'map',title:'Note Universe',navText:'Klicke auf „Note Universe“.',target:'#u134',fallback:'#app h1',text:'Deine Notizen, Karten und Skills als räumliches Netzwerk. Ziehe zum Drehen, scrolle oder kneife zum Zoomen und tippe auf Punkte für Details.'},
+ {id:'focus',nav:'focus',route:'focus',title:'Fokus',navText:'Klicke auf „Fokus“.',target:'.selector168,.methods129',fallback:'#app h1',text:'Wähle eine Lernmethode wie Pomodoro oder Active Recall. Learnspot führt dich durch die Phasen und zählt deine Lernzeit.'},
+ {id:'skills',nav:'skill99',route:'skill99',title:'Skill Trees',navText:'Klicke auf „Skill Trees“.',target:'.workspaceTabs176,.subjects109',fallback:'#app h1',text:'Skill Trees zerlegen Themen in kleine Fähigkeiten. Du lernst, beantwortest eine Frage und schaltest so den nächsten Schritt frei.'},
+ {id:'universe',nav:'map',route:'map',title:'Note Universe',navText:'Klicke auf „Note Universe“.',target:'.dock171,#u134',fallback:'#app h1',text:'Deine Notizen, Karten und Skills als räumliches Netzwerk. Ziehe zum Drehen, scrolle oder kneife zum Zoomen und tippe auf Punkte für Details.'},
  {id:'friends',nav:'friends',route:'friends',title:'Chat und Freunde',navText:'Klicke auf „Chats“.',target:'#addfriend148',fallback:'#app h1',text:'Unter „Freunde“ fügst du Personen per Freundescode hinzu und siehst offene Anfragen. Unter „Nachrichten“ schreibst du mit Freunden und Gruppen.'},
  {id:'profile',nav:'profile',route:'profile',title:'Profil und XP',navText:'Klicke auf „Profil“.',target:'.lvlcard148',fallback:'#app h1',text:'Für echte Lernaktivitäten bekommst du XP und steigst im Level auf. Hier siehst du, wie viel bis zum nächsten Level fehlt.'}
 ];
@@ -211,11 +211,9 @@ function place(){if(!st)return;
  if(below>=ph)py=r.y+r.h+8;else if(above>=ph)py=r.y-ph-8;
  else if(!mobile&&W-r.x-r.w>=pw+2*m){px=r.x+r.w+m;py=r.y;}
  else if(!mobile&&r.x>=pw+2*m){px=r.x-pw-m;py=r.y;}
- else { /* Reserve a separate panel area; show only the visible portion of large targets. */
- var topSpace=r.y, bottomSpace=H-r.y-r.h;
- if(topSpace>bottomSpace){py=m;var edge=py+ph+8,oldBottom=r.y+r.h;r.y=Math.max(r.y,edge);r.h=Math.max(0,oldBottom-r.y);}
- else {py=H-ph-m;r.h=Math.max(0,Math.min(r.y+r.h,py-8)-r.y);}
- if(r.h<12)r.w=r.h=0;
+ else { /* Keep the actual target rectangle intact; use a compact panel on the less obstructive side. */
+ if(!mobile&&W-r.w>pw+2*m){px=r.x>W/2?m:W-pw-m;py=Math.max(m,Math.min(H-ph-m,r.y));}
+ else {py=r.y+r.h/2>H/2?m:H-ph-m;}
  }}
  px=Math.max(m,Math.min(W-pw-m,px));py=Math.max(m,Math.min(H-ph-m,py));
  if(!r.w){r={x:W/2,y:H/2,w:0,h:0};}
@@ -232,7 +230,7 @@ async function show(){if(!st)return;var s=STEPS[st.i];ensure();root.hidden=false
   var t=navTarget(s.nav);st.el=t;panel.innerHTML=controls(t?esc(s.navText):esc(s.navText.replace(/Klicke auf „([^“]+)“\./,'Tippe auf „Öffnen“, um „$1“ aufzurufen.')));
  }else{panel.innerHTML=controls('<span class="mute">Wird geladen …</span>');bind();place();
   var el=await waitFor(s.target,2600);if(!st||STEPS[st.i]!==s||st.phase!=='info')return;if(!el)el=pick(s.fallback);st.el=el;
-  if(el){el.scrollIntoView({block:el.offsetHeight>innerHeight*.6?'start':'center',behavior:RM()?'auto':'smooth'})}
+  if(el){el.scrollIntoView({block:el.offsetHeight>innerHeight*.6?'start':'center',behavior:'auto'})}
   panel.innerHTML=controls(esc(s.text))}
  bind();place();if(!RM()&&panel.animate)panel.animate([{opacity:.65},{opacity:1}],{duration:180,easing:'ease-out'});live.textContent=s.title+'. '+(st.phase==='nav'?s.navText:s.text);
  var hd=$('#tt148',panel);hd&&hd.focus({preventScroll:true})}
@@ -289,7 +287,7 @@ var _rate=rate;rate=function(ok){_rate(ok);try{if(V.plan148&&V.view==='review'&&
 function recCard(r,big){var lv=r.level?'<span class="lvl148 badge148 '+(r.level==='LK'?'lk':'gk')+'">'+r.level+'</span>':'';return '<article class="rec148'+(big?' big148':'')+'" style="--c:'+h(r.s.color||'#8aa')+'"><div class="recmain148"><div class="rechead148"><span class="dot148" aria-hidden="true"></span><b>'+h(r.s.name)+'</b>'+lv+'</div><h3>'+h(r.topic)+'</h3><p>'+h(r.reason)+'</p><small>'+h(r.size)+'</small></div><button class="p" data-rec="'+h(r.id)+'">'+I(r.kind==='skill'?'tree':r.kind==='exam'?'exam':'play')+'<span>'+h(r.act)+'</span></button></article>'}
 function h(x){return esc(x)}
 function greeting(){var hr=new Date().getHours();return hr<5?'Gute Nacht':hr<11?'Guten Morgen':hr<14?'Guten Mittag':hr<18?'Guten Tag':'Guten Abend'}
-function eventsBlock(){var today=ymd(),ev=schoolEvents().filter(function(e){return e.date>=today}).sort(function(a,b){return (a.date+(a.time||'')).localeCompare(b.date+(b.time||''))});var t=ev.filter(function(e){return e.date===today}),soon=ev.filter(function(e){return e.date!==today&&daysUntil(e.date)<=7}).slice(0,3);
+function eventsBlock(){var today=ymd(),ev=schoolEvents().filter(function(e){return e.date>=today}).sort(function(a,b){return (a.date+(a.time||'')).localeCompare(b.date+(b.time||''))});var t=ev.filter(function(e){return e.date===today}),soon=ev.filter(function(e){return e.date!==today&&daysUntil(e.date)<=7&&eventFilter82().includes(e.type==='Klassenarbeit'?'Klausur':e.type)}).slice(0,3);
  function row(e){var d=daysUntil(e.date);return '<li class="ev148"><span class="evd148" style="--c:'+h(eventColor57?eventColor57(e.type):'#999')+'">'+(d===0?'Heute':d===1?'Morgen':new Date(e.date+'T12:00:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'}))+'</span><span class="evt148"><b>'+h(e.title||e.type)+'</b><small>'+h([e.type,e.subject,e.time].filter(Boolean).join(' · '))+'</small></span></li>'}
  var html='<section class="card tasks148" aria-labelledby="tasksT148"><header class="sh148"><h2 id="tasksT148">Heute</h2><button class="g" onclick="eventEdit(null,ymd())">'+I('plus')+'<span>Termin</span></button></header>';
  var td=totalDue();var items='';if(td)items+='<li class="ev148"><span class="evd148 due148">'+I('cards')+'</span><span class="evt148"><b>'+td+' Karteikarten fällig</b><small>Im Lernplan unten eingeplant</small></span></li>';
