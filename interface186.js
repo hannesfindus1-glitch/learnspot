@@ -179,9 +179,54 @@
     const mouths=['M7 16q5-6 10 0','M8 15q4-3 8 0','M8 15h8','M7 14q5 5 10 0','M7 13q5 8 10 0'];
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M8 9h.3M15.7 9h.3" stroke-width="2.6"/><path d="'+mouths[i]+'"/></svg>';
   }
+  function livingField(host){
+    const canvas=el('canvas');
+    host.append(canvas);
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return;
+    let last=-Infinity, phase=0, width=0,height=0;
+    const dust=Array.from({length:160},(_,i)=>({
+      x:((i*479)%997)/997,y:((i*811)%991)/991,size:.45+(i%6)*.19
+    }));
+    function paint(now){
+      if(!canvas.isConnected)return;
+      const calm=RM148(),w=host.clientWidth,h=host.clientHeight;
+      if(!document.hidden && host.getBoundingClientRect().bottom>0 && w && h &&
+         (w!==width||h!==height||(!calm&&now-last>=40))){
+        phase+=calm||!Number.isFinite(last)?0:Math.min(80,now-last)*.00046;
+        last=now;
+        const scale=Math.min(window.devicePixelRatio||1,2);
+        if(w!==width||h!==height){width=w;height=h;canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);}
+        ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
+        for(let band=0;band<3;band++){
+          const tint=['178,213,197','180,165,213','213,195,205'][band];
+          for(let strand=0;strand<36;strand++){
+            const u=strand/35-.5;
+            ctx.beginPath();
+            for(let j=0;j<=110;j++){
+              const x=j/110;
+              const bend=Math.sin(x*8.4+phase*.8+band*.55);
+              const y=.46+.19*bend+.12*Math.cos(x*5.1-phase*.65+band*.6)
+                +u*(.09+.26*Math.sin(x*10-phase+band))+.027*Math.sin(x*13+u*5+phase);
+              if(j===0)ctx.moveTo(0,y*h);else ctx.lineTo(x*w,y*h);
+            }
+            ctx.strokeStyle='rgba('+tint+','+(.07+.19*(1-2*Math.abs(u)))+')';
+            ctx.lineWidth=.65+Math.abs(u)*.6;ctx.stroke();
+          }
+        }
+        for(const [i,p] of dust.entries()){
+          const x=(p.x+.012*Math.sin(phase+i))*w,y=(p.y+.021*Math.cos(phase*.8+i))*h;
+          ctx.fillStyle='rgba(226,230,221,'+(.18+.17*(1+Math.sin(i+phase)))+')';
+          ctx.beginPath();ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fill();
+        }
+      }
+      requestAnimationFrame(paint);
+    }
+    requestAnimationFrame(paint);
+  }
   function makeHero(root) {
     const hero=root.querySelector('.greet148');
-    const field=el('div','field186');field.setAttribute('aria-hidden','true');field.append(el('i'));root.prepend(field);
+    const field=el('div','field186');field.setAttribute('aria-hidden','true');root.prepend(field);livingField(field);
     hero.className='hero186';
     hero.replaceChildren();
     const date = el('p','date186',new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(new Date()));
@@ -192,12 +237,26 @@
     const moodsRow=el('div','moods186');
     moodsRow.setAttribute('role','group'); moodsRow.setAttribute('aria-label','Stimmung für heute');
     const day=ymd();
+    const question=el('div','checkin187');
+    question.append(h,moodsRow);
+    const edit=button('',null,()=>{question.hidden=false;edit.hidden=true;moodsRow.querySelector('[aria-pressed=true]')?.focus();},'editMood187');
+    function answered(animate){
+      const value=S.moods186?.[day];
+      if(!Number.isInteger(value)){edit.hidden=true;return;}
+      edit.querySelector('.label186').textContent='Stimmung: '+moods[value]+' · ändern';
+      const finish=()=>{question.hidden=true;edit.hidden=false;if(animate&&edit.isConnected)edit.focus({preventScroll:true});};
+      if(animate&&!RM148()){
+        question.inert=true;
+        const motion=question.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-12px)'}],{duration:280,easing:'ease-in'});
+        motion.finished.then(()=>{question.inert=false;finish();},()=>{question.inert=false;finish();});
+      }else finish();
+    }
     moods.forEach((name,i)=>{
       const b=button(name,null,()=>{
         const log=S.moods186 ||= {};
-        if(log[day]===i) delete log[day]; else log[day]=i;
+        log[day]=i;
         for(const [k,item] of [...moodsRow.children].entries())item.setAttribute('aria-pressed',String(log[day]===k));
-        save();
+        save();answered(true);
       },'mood186');
       const face=el('span','face186'); face.innerHTML=moodFace(i); b.prepend(face);
       b.setAttribute('aria-pressed',String(S.moods186?.[day]===i)); moodsRow.append(b);
@@ -206,7 +265,7 @@
     const section=actions.parentElement;
     actions.className='actions186';
     actions.setAttribute('role','group'); actions.setAttribute('aria-label','Schnellaktionen');
-    hero.append(date,h,moodsRow,actions);
+    hero.append(date,question,edit,actions);answered(false);
     section.remove();
     const stats=el('section','metrics186'); stats.setAttribute('aria-label','Dein Lernfortschritt');
     function metric(label,icon,value,unit,action) {
@@ -337,7 +396,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v186 – Interface Redesign';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v187';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });
