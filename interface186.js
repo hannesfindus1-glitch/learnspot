@@ -179,50 +179,28 @@
     const mouths=['M7 16q5-6 10 0','M8 15q4-3 8 0','M8 15h8','M7 14q5 5 10 0','M7 13q5 8 10 0'];
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M8 9h.3M15.7 9h.3" stroke-width="2.6"/><path d="'+mouths[i]+'"/></svg>';
   }
+  // The browser composites three independent ribbons. Their geometry is painted once.
   function livingField(host){
-    const canvas=el('canvas');
-    host.append(canvas);
-    const ctx=canvas.getContext('2d');
-    if(!ctx)return;
-    let last=-Infinity, phase=0, width=0,height=0;
-    const dust=Array.from({length:160},(_,i)=>({
-      x:((i*479)%997)/997,y:((i*811)%991)/991,size:.45+(i%6)*.19
-    }));
-    function paint(now){
-      if(!canvas.isConnected)return;
-      const calm=RM148(),w=host.clientWidth,h=host.clientHeight;
-      if(!document.hidden && host.getBoundingClientRect().bottom>0 && w && h &&
-         (w!==width||h!==height||(!calm&&now-last>=40))){
-        phase+=calm||!Number.isFinite(last)?0:Math.min(80,now-last)*.00046;
-        last=now;
-        const scale=Math.min(window.devicePixelRatio||1,2);
-        if(w!==width||h!==height){width=w;height=h;canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);}
-        ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
-        for(let band=0;band<3;band++){
-          const tint=['178,213,197','180,165,213','213,195,205'][band];
-          for(let strand=0;strand<36;strand++){
-            const u=strand/35-.5;
-            ctx.beginPath();
-            for(let j=0;j<=110;j++){
-              const x=j/110;
-              const bend=Math.sin(x*8.4+phase*.8+band*.55);
-              const y=.46+.19*bend+.12*Math.cos(x*5.1-phase*.65+band*.6)
-                +u*(.09+.26*Math.sin(x*10-phase+band))+.027*Math.sin(x*13+u*5+phase);
-              if(j===0)ctx.moveTo(0,y*h);else ctx.lineTo(x*w,y*h);
-            }
-            ctx.strokeStyle='rgba('+tint+','+(.07+.19*(1-2*Math.abs(u)))+')';
-            ctx.lineWidth=.65+Math.abs(u)*.6;ctx.stroke();
-          }
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 1200 480');
+    svg.setAttribute('preserveAspectRatio','none');
+    svg.classList.add('field188');
+    ['#a4d8c4','#bda2d6','#d6c7cf'].forEach((color,band)=>{
+      const group=document.createElementNS(ns,'g');
+      for(let strand=0;strand<26;strand++){
+        const u=strand/25-.5,points=[];
+        for(let j=0;j<=80;j++){
+          const x=j/80;
+          const y=.48+.17*Math.sin(x*8+band*.64)+.13*Math.cos(x*4+band*.8)+u*(.11+.25*Math.sin(x*10+band));
+          points.push((j?'L':'M')+(1200*x).toFixed(1)+' '+(480*y).toFixed(1));
         }
-        for(const [i,p] of dust.entries()){
-          const x=(p.x+.012*Math.sin(phase+i))*w,y=(p.y+.021*Math.cos(phase*.8+i))*h;
-          ctx.fillStyle='rgba(226,230,221,'+(.18+.17*(1+Math.sin(i+phase)))+')';
-          ctx.beginPath();ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fill();
-        }
+        const path=document.createElementNS(ns,'path');
+        path.setAttribute('d',points.join(' '));group.append(path);
       }
-      requestAnimationFrame(paint);
-    }
-    requestAnimationFrame(paint);
+      group.setAttribute('stroke',color);group.setAttribute('fill','none');svg.append(group);
+    });
+    host.append(svg);
   }
   function makeHero(root) {
     const hero=root.querySelector('.greet148');
@@ -354,6 +332,18 @@
     if(!month||!agenda)return;
     const split=el('div','calendar186');
     month.before(split);split.append(month,agenda);
+    const upcoming=el('section','upcoming188');
+    upcoming.append(el('h3','','Demnächst'));
+    const dates=schoolEvents().filter(e=>e.date>=ymd()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).slice(0,3);
+    for(const e of dates){
+      const row=button(e.title||e.type,null,()=>eventEdit(e.id,e.date),'agendaItem188');
+      const date=new Date(e.date+'T12:00:00'),stamp=el('time','',date.getDate());
+      stamp.dateTime=e.date;stamp.append(el('small','',date.toLocaleDateString('de-DE',{month:'short'})));
+      row.prepend(stamp);row.querySelector('.label186').append(el('small','',[e.subject,e.time].filter(Boolean).join(' · ')));
+      upcoming.append(row);
+    }
+    if(!dates.length)upcoming.append(button('Ersten Termin planen','plus',()=>eventEdit(null,ymd())));
+    const side=el('div','agendaSide188');agenda.before(side);side.append(agenda,upcoming);
     // Changing a day only changes the agenda and selection.
     month.querySelectorAll('[data-day]').forEach(b=>{b.onclick=()=>{
       eventDay=b.dataset.day;
@@ -364,6 +354,17 @@
       const next=fresh.content.querySelector('.event-agenda');
       if(next)agenda.replaceChildren(...next.childNodes);
     };});
+  });
+  post148('exam94',a=>{
+    const form=a.querySelector('.exam164'),area=form?.querySelector('textarea');
+    if(!area)return;
+    const header=el('header','examIntro188');header.append(glyph('exam'));
+    const words=el('div');words.append(form.querySelector('h2'),form.querySelector('p'));
+    header.append(words);form.prepend(header);
+    const input=area.closest('.field166'),importer=form.querySelector('.import164');
+    if(input&&importer){const grid=el('div','sourceGrid188');input.before(grid);grid.append(input,importer);}
+    const upcoming=schoolEvents().filter(e=>['Klausur','Test','Klassenarbeit'].includes(e.type)&&e.date>=ymd()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    if(upcoming){const date=new Date(upcoming.date+'T12:00:00');header.append(button(upcoming.title+' · '+date.toLocaleDateString('de-DE',{day:'numeric',month:'short'}),'calendar',()=>eventEdit(upcoming.id,upcoming.date),'examDate188'));}
   });
   let settingsSection='Darstellung';
   post148('settings',a=>{
@@ -396,7 +397,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v187';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v188';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });

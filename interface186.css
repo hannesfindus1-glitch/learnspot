@@ -290,3 +290,22 @@
  .workspace186[data-view148=map] main#app{inset:58px 0 0 var(--rail186)!important;width:auto!important;height:auto!important;margin:0!important}
  @media(max-width:899px){.workspace186[data-view148=map] main#app{inset:calc(52px + env(safe-area-inset-top)) 0 0!important}}
 }
+@layer workspace-interface{
+ .workspace186{--glass188:linear-gradient(135deg,#ffffff0d,transparent 43%,#ffffff04),color-mix(in srgb,var(--surface186) 82%,transparent);--rim188:inset 0 1px #ffffff14,inset 1px 0 #ffffff07,0 8px 24px #0002}
+ body.workspace186:not([data-theme=light]):not([data-view148=map]){background:radial-gradient(ellipse at 78% 18%,#23202655,transparent 52%),radial-gradient(ellipse at 34% 55%,#1c251e55,transparent 50%),#050505!important;background-attachment:fixed!important}
+ body.workspace186 #nav,body.workspace186 .dock186,body.workspace186 dialog.palette186,body.workspace186 .selectPanel183{background:var(--glass188)!important;backdrop-filter:blur(18px) saturate(120%)!important;-webkit-backdrop-filter:blur(18px) saturate(120%)!important;box-shadow:var(--rim188)!important;border-color:var(--edge186)!important}
+ body.workspace186:not([data-view148=map]) #app :is(.card,.methodPanel168,.skillPicker109,.hero178,.chub148,.ccard148,.metric186),body.workspace186[data-view148=home] #app .today148 .tgrid148 .card:is(.plan148,.tasks148),.upcoming188{background:var(--glass188)!important;border:1px solid var(--edge186)!important;box-shadow:var(--rim188)!important}
+ .field188{display:block;width:100%;height:100%;mask-image:linear-gradient(95deg,#0002,#000a 38%,black);overflow:visible}
+ .field188 g{transform-origin:65% 50%;stroke-width:1;opacity:.22;animation:ribbon188 10s ease-in-out infinite alternate;will-change:transform}
+ .field188 g:nth-child(2){animation-duration:13s;animation-delay:-6s;animation-direction:alternate-reverse}
+ .field188 g:nth-child(3){animation-duration:17s;animation-delay:-8s}
+ @keyframes ribbon188{from{transform:translate(-3%,-4%) rotate(-4deg) scale(1.05,.88)}to{transform:translate(3%,5%) rotate(3deg) scale(1.08,1.16)}}
+ .rm148 .field188 g{animation:none}.agendaSide188{display:grid;gap:14px;min-width:0}.upcoming188{border-radius:16px;padding:20px}.upcoming188 h3{margin:0 0 12px;font-size:17px}.agendaSide188 .card{margin:0!important}
+ .workspace186 #app button.agendaItem188{display:flex!important;align-items:center;gap:12px;width:100%;padding:9px 0!important;border:0!important;border-top:1px solid var(--edge186)!important;border-radius:0!important;text-align:left!important;background:transparent!important}
+ .agendaItem188 time{border-radius:9px;min-width:43px;padding:4px;text-align:center;font-size:18px;background:var(--edge186);line-height:1.12}.agendaItem188 small{display:block;font-size:11px;color:var(--muted186)}.agendaItem188 .label186,.examDate188{overflow-wrap:anywhere;min-width:0}
+ .workspace186 #app .calendar186 .pet42day.selected{background:var(--selected186)!important;color:var(--reverse186)!important}
+ .examIntro188{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--edge186);padding-bottom:18px;margin-bottom:18px}.examIntro188>div{flex:1 1 200px}.examIntro188>.glyph186{background:#98bba21c;color:#a9c8ae;border:1px solid #a8cfb338;border-radius:14px;padding:14px}.examIntro188 h2,.examIntro188 p{margin:0!important}.examIntro188 p{margin-top:5px!important;color:var(--muted186);font-size:13px}
+ .sourceGrid188{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:15px 0}.sourceGrid188 .import164{padding:14px!important;border-radius:13px!important;background:var(--hover186)!important;border:1px dashed var(--edge186)!important;margin:0!important}.sourceGrid188 textarea{width:100%;min-height:130px}.sourceGrid188>*{min-width:0}
+ @media(max-width:760px){.sourceGrid188{grid-template-columns:1fr}.workspace186 #app .pet42calendar{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important}.workspace186 #app .pet42day{min-width:0!important;padding:4px 0!important}.workspace186 .dockLinks186 .iconButton186,.workspace186 .tools186 .iconButton186,.workspace186 .trail186 .iconButton186{width:42px!important;height:42px!important}.workspace186 :is(input,textarea,select):focus{font-size:16px!important}.examDate188{max-width:100%}.agendaSide188{gap:12px}}
+ @media(prefers-reduced-motion:reduce){.field188 g{animation:none}}
+}
