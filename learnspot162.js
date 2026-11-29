@@ -413,9 +413,36 @@ function fb(ok,q){return '<p class="'+(ok?'okt148':'not148')+'">'+(ok?I('check')
 function report(){var r=run,n=r.res.filter(function(x){return x.ok}).length,pct=Math.round(n/r.qs.length*100);
  if(!r.xp){r.xp=XP148.earn(Math.min(60,10+n*5),'exam:'+r.id,'exam')||0;r.done=true}
  return '<h1>Auswertung</h1><section class="card examHero94"><div><small>'+esc(r.title)+'</small><h2>'+pct+' %</h2><p>'+n+' von '+r.qs.length+' Aufgaben richtig'+(r.res.some(function(x){return x.type==='free'})?' (freie Antworten nach deiner Selbsteinschätzung)':'')+'.</p>'+(r.xp?'<p class="okt148">+'+r.xp+' XP</p>':'')+'</div></section><section class="card"><h2>Wissenslücken</h2>'+(r.res.filter(function(x){return !x.ok}).map(function(x){return '<div class="gap148"><b>'+esc(x.q)+'</b><p>'+esc(x.a)+'</p></div>'}).join('')||'<p>Keine Lücken in dieser Prüfung.</p>')+'<p class="mute">Das ist eine Übungsauswertung, keine Notenprognose.</p><div class="row148"><button class="p" onclick="exam148.retry()" '+(n===r.qs.length?'disabled':'')+'>Nur Fehler wiederholen</button><button onclick="exam148.quit()">Fertig</button></div></section>'}
-window.exam148={set:function(k,v){var a=document.activeElement;st[k]=v;if(k==='sub')st.top=null;keepScroll148();render()},type:function(k,v){st.types[k]=v;keepScroll148();render()},
+function refreshExamSetup186(subjectChanged){
+ const panel=document.getElementById('examPanel172practice');
+ if(!panel){render();return}
+ const template=document.createElement('template');
+ template.innerHTML=setup();
+ const next=template.content;
+ const topicField=panel.querySelector('#xtl148')?.parentElement;
+ if(subjectChanged&&topicField)topicField.replaceChildren(...next.querySelector('#xtl148').parentElement.childNodes);
+ else {
+   const choices=next.querySelectorAll('.chips148 [role=radio]');
+   panel.querySelectorAll('.chips148 [role=radio]').forEach((b,i)=>b.setAttribute('aria-checked',choices[i].getAttribute('aria-checked')));
+ }
+ const sizes=next.querySelectorAll('.seg148 button');
+ panel.querySelectorAll('.seg148 button').forEach((b,i)=>b.setAttribute('aria-pressed',sizes[i].getAttribute('aria-pressed')));
+ const switches=next.querySelectorAll('.sw148');
+ panel.querySelectorAll('.sw148').forEach((label,i)=>{
+   const input=label.querySelector('input'),fresh=switches[i].querySelector('input');
+   input.checked=fresh.checked;input.disabled=fresh.disabled;
+   label.classList.toggle('off148',fresh.disabled);label.querySelector('small').textContent=switches[i].querySelector('small').textContent;
+ });
+ const old=panel.querySelector('.xsum148'),summary=next.querySelector('.xsum148');
+ if(old&&summary)old.replaceChildren(...summary.childNodes);
+ else if(summary)panel.append(summary);
+ else old?.remove();
+}
+window.exam148={set:function(k,v){st[k]=v;if(k==='sub')st.top=null;refreshExamSetup186(k==='sub')},type:function(k,v){st.types[k]=v;refreshExamSetup186(false)},
  start:function(){var b=build();if(!b||!b.qs.length)return;run={id:Date.now().toString(36),title:b.sub.name+' · '+b.top.name,qs:b.qs,i:0,res:[],reveal:false};render()},
- pick:function(i){run.pick=i;keepScroll148();render()},
+ pick:function(i){run.pick=i;const card=document.querySelector('.xq148');if(!card){render();return}
+ card.querySelectorAll('.mc148 button').forEach((b,j)=>b.setAttribute('aria-checked',String(j===i)));
+ const confirm=card.querySelector('.p');if(confirm)confirm.disabled=false;},
  check:function(){var q=run.qs[run.i],el=document.getElementById('xin148');if(q.type==='mc'){if(run.pick==null)return;run.ok=q.opts[run.pick]===q.a}else if(q.type==='calc'){run.typed=el?el.value.trim():'';var v=parseFloat(run.typed.replace(',','.'));run.ok=isFinite(v)&&Math.abs(v-q.num)<1e-6}else{run.typed=el?el.value.trim():''}run.reveal=true;keepScroll148();render()},
  self:function(ok){run.ok=ok;this.next()},
  next:function(){var q=run.qs[run.i];run.res.push({q:q.q,a:q.a,ok:!!run.ok,type:q.type});run.i++;run.reveal=false;run.pick=null;run.typed='';run.ok=false;render();var f=document.getElementById('xin148');f&&f.focus()},
