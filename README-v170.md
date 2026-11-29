@@ -1,0 +1,10 @@
+# Learnspot v170 – Universe & UI repair
+
+Deploy the files as usual to the existing GitHub Pages site. No new SQL, API keys, Edge Functions or model downloads are required. The old AI scripts, worker and API integration are removed from the project; previous AI-generated data in user state is not deleted, but is no longer displayed. If you uploaded v169 earlier, delete `localai169.js`, `localai169.css`, `localai169-worker.js` from your repository (they are not referenced by v170). If you already deployed the optional v168 Edge Function, you may delete `learnspot-study168` and its API secret separately if unused elsewhere. Browser-cached AI model files are not automatically purged.
+
+- Universe default restored (black background, rotating 3D scene, twinkling stars, visible mesh, orbit rings, black hole). One-time settings migration restores atmosphere even for existing v168/169 users; color preference retained. The flat graph choice is removed. Mouse drag rotates; Shift+drag or middle-button drag pans; mouse wheel zooms. Black hole remains optional in settings after migration. Reduced-motion preference respected for twinkle and automatic camera rotation.
+- Level explorer: larger arrows, stable center cards, independent return button, custom accessible XP bar. XP rules and persisted balances unchanged.
+- Focus: selected method has a distinct themed illustration; existing methods, timers and sessions retained.
+- Skill Trees: sidebar/horizontal subject picker, theme-colored selection, compact responsive topic gallery, in-place subject switching. Existing progress retained.
+- Exam Lab: non-AI v167 topic editor and existing practice functions retained. No automatic AI summaries. Prior saved AI workspaces are preserved in stored state, not shown in v170.
+- Local Chromium smoke tests with fixture account: Universe settings, Focus switches, Skill Tree subject/topic selection, Level controls, absence of AI module and legacy Exam Lab; mobile viewport skill/level checks. No page errors in these tests. No real Supabase login/sync or device testing. Not a pixel-perfect reproduction of the reference video.

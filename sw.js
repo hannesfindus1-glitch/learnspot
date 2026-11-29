@@ -1,4 +1,4 @@
-// Learnspot v169 local AI
+// Learnspot v170 – Universe restoration
 // Learnspot v162: network-only worker, no stale application cache.
 self.addEventListener('message', event => {
   if (event.data === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
