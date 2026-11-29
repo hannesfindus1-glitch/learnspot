@@ -307,12 +307,15 @@
 @layer liquid189 {
  body{--film189:linear-gradient(155deg,#ffffff09 0%,transparent 60%);--lens189:inset 0 1px 0 #ffffff10;--base189:color-mix(in srgb,var(--panel186) 64%,transparent)}
  body[data-theme=light]{--film189:linear-gradient(145deg,#ffffffca,#ffffff4a 45%,#ffffff12);--lens189:inset 0 1px #fff,inset 1px 0 #fff8,0 2px 8px #14121a16}
- .nebula189{isolation:isolate;background:#050505;contain:paint}
- .nebula189>div{position:absolute;inset:-8%;pointer-events:none;will-change:transform}
- .cloud189{background:url('./assets/field191.webp') center 48% / cover;opacity:.98;animation:nebula189 8s -3s ease-in-out infinite alternate}
- .dust189{background:url('./assets/dust189.webp') center / cover;mix-blend-mode:screen;animation:cloudDust189 7s -2s ease-in-out infinite alternate}
- @keyframes nebula189{from{transform:translate(-5%,3%) scale(1.10) rotate(-4deg)}to{transform:translate(6%,-4%) scale(1.17) rotate(4deg)}}
- @keyframes cloudDust189{from{transform:translate(3%,2%) scale(1.04);opacity:.15}to{transform:translate(-3%,-2%) scale(1.13);opacity:.28}}
+ .field186.nebula189{isolation:isolate;background:#050505;contain:paint;animation:none!important}
+ .nebula189>div{position:absolute;inset:-8%;pointer-events:none}
+ .cloud189{background:url('./assets/field191.webp') center 48% / cover;opacity:.98}
+ .dust189{background:url('./assets/dust189.webp') center / cover;opacity:.2;mix-blend-mode:screen}
+ .grain192{position:absolute;width:2px;height:2px;border-radius:50%;background:#e7dff4;opacity:.54;pointer-events:none}
+ @media(prefers-reduced-motion:no-preference){
+  body:not(.rm148) .grain192{animation:drift192 var(--period) ease-in-out var(--phase) infinite alternate}
+ }
+ @keyframes drift192{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
  .workspace186 :is(#nav,.dock186,.palette186,.selectPanel183),.workspace186 dialog:not(.drawer186),body:not(.workspace186) #app .auth-card{background:var(--film189),var(--base189)!important;backdrop-filter:blur(24px) saturate(145%)!important;-webkit-backdrop-filter:blur(24px) saturate(145%)!important;box-shadow:var(--lens189),0 12px 30px #0003!important}
  .workspace186 #nav :is(.route186,.folderLink186,summary):is(:hover,:focus-visible,.on){background-image:var(--film189)!important;box-shadow:var(--lens189)!important}
  body:not(.workspace186) .auth-card input{border:1px solid #ffffff26!important;background:#101011b3!important;box-shadow:inset 0 1px 4px #0003!important;color:#eeedeb!important}

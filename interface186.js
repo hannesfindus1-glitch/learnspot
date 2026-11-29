@@ -182,6 +182,17 @@
   function livingField(host){
     host.classList.add('nebula189');
     host.append(el('div','cloud189'),el('div','dust189'));
+    // Local offsets in pixels keep the motion small at every viewport size.
+    for(let i=0;i<24;i++){
+      const point=el('span','grain192');
+      point.style.left=(12+(i*37)%81)+'%';
+      point.style.top=(12+(i*29)%60)+'%';
+      point.style.setProperty('--dx',((i%2?1:-1)*(1+i%3))+'px');
+      point.style.setProperty('--dy',((i%4<2?-1:1)*(1+i%2))+'px');
+      point.style.setProperty('--period',(5+i%5)+'s');
+      point.style.setProperty('--phase',-(i*1.37)+'s');
+      host.append(point);
+    }
   }
   let heroClock;
   function refreshHeroClock(){heroClock?.();}
@@ -393,7 +404,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v191';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v192';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });
