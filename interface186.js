@@ -393,7 +393,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v190';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v191';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });

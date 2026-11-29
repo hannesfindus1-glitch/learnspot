@@ -309,10 +309,10 @@
  body[data-theme=light]{--film189:linear-gradient(145deg,#ffffffca,#ffffff4a 45%,#ffffff12);--lens189:inset 0 1px #fff,inset 1px 0 #fff8,0 2px 8px #14121a16}
  .nebula189{isolation:isolate;background:#050505;contain:paint}
  .nebula189>div{position:absolute;inset:-8%;pointer-events:none;will-change:transform}
- .cloud189{background:url('./assets/field186.webp') center 48% / cover;opacity:.78;animation:nebula189 15s ease-in-out infinite alternate}
- .dust189{background:url('./assets/dust189.webp') center / cover;mix-blend-mode:screen;animation:cloudDust189 10s ease-in-out infinite alternate}
- @keyframes nebula189{from{transform:translate(-2%,1%) scale(1.02) rotate(-2deg)}to{transform:translate(3%,-2%) scale(1.10) rotate(2deg)}}
- @keyframes cloudDust189{from{transform:translate(3%,2%) scale(1.04);opacity:.62}to{transform:translate(-3%,-2%) scale(1.13);opacity:1}}
+ .cloud189{background:url('./assets/field191.webp') center 48% / cover;opacity:.98;animation:nebula189 8s -3s ease-in-out infinite alternate}
+ .dust189{background:url('./assets/dust189.webp') center / cover;mix-blend-mode:screen;animation:cloudDust189 7s -2s ease-in-out infinite alternate}
+ @keyframes nebula189{from{transform:translate(-5%,3%) scale(1.10) rotate(-4deg)}to{transform:translate(6%,-4%) scale(1.17) rotate(4deg)}}
+ @keyframes cloudDust189{from{transform:translate(3%,2%) scale(1.04);opacity:.15}to{transform:translate(-3%,-2%) scale(1.13);opacity:.28}}
  .workspace186 :is(#nav,.dock186,.palette186,.selectPanel183),.workspace186 dialog:not(.drawer186),body:not(.workspace186) #app .auth-card{background:var(--film189),var(--base189)!important;backdrop-filter:blur(24px) saturate(145%)!important;-webkit-backdrop-filter:blur(24px) saturate(145%)!important;box-shadow:var(--lens189),0 12px 30px #0003!important}
  .workspace186 #nav :is(.route186,.folderLink186,summary):is(:hover,:focus-visible,.on){background-image:var(--film189)!important;box-shadow:var(--lens189)!important}
  body:not(.workspace186) .auth-card input{border:1px solid #ffffff26!important;background:#101011b3!important;box-shadow:inset 0 1px 4px #0003!important;color:#eeedeb!important}
@@ -347,4 +347,15 @@
  .workspace186 #app .cal-arrow{width:44px!important;height:44px!important;padding:0!important}
  .workspace186 #app .agendaItem188{padding:12px 4px!important;gap:14px!important}
  .workspace186 #app .greeting190[hidden]{display:none!important}
+}
+
+@layer liquid189 {
+ .workspace186 #app .today148 .hero186{padding-block:clamp(26px,4vw,58px)!important}
+ .workspace186 #app .hero186 .actions186{margin-top:clamp(24px,3vw,40px)!important;gap:12px!important}
+ .workspace186 #app .hero186 .moods186{margin-bottom:0!important}
+ .workspace186 #app .hero186 .actions186 button{min-height:44px!important;padding:9px 16px!important;gap:9px!important;font-size:13px!important}
+ @media(max-width:540px){
+  .workspace186 #app .hero186 .actions186{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:10px!important}
+  .workspace186 #app .hero186 .actions186 button:first-child{grid-column:1/-1}
+ }
 }
