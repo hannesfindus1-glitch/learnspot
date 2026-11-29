@@ -305,7 +305,7 @@
  @media(max-width:760px){.sourceGrid188{grid-template-columns:1fr}.workspace186 #app .pet42calendar{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important}.workspace186 #app .pet42day{min-width:0!important;padding:4px 0!important}.workspace186 .dockLinks186 .iconButton186,.workspace186 .tools186 .iconButton186,.workspace186 .trail186 .iconButton186{width:42px!important;height:42px!important}.workspace186 :is(input,textarea,select):focus{font-size:16px!important}.examDate188{max-width:100%}.agendaSide188{gap:12px}}
 }
 @layer liquid189 {
- body{--film189:linear-gradient(155deg,#ffffff20 0%,#ffffff08 37%,transparent 63%,#ffffff0d 100%);--lens189:inset 0 1px 0 #ffffff3d,inset 1px 0 0 #ffffff12,inset 0 -1px 0 #ffffff12,0 3px 10px #0002;--base189:color-mix(in srgb,var(--panel186) 64%,transparent)}
+ body{--film189:linear-gradient(155deg,#ffffff09 0%,transparent 60%);--lens189:inset 0 1px 0 #ffffff10;--base189:color-mix(in srgb,var(--panel186) 64%,transparent)}
  body[data-theme=light]{--film189:linear-gradient(145deg,#ffffffca,#ffffff4a 45%,#ffffff12);--lens189:inset 0 1px #fff,inset 1px 0 #fff8,0 2px 8px #14121a16}
  .nebula189{isolation:isolate;background:#050505;contain:paint}
  .nebula189>div{position:absolute;inset:-8%;pointer-events:none;will-change:transform}
@@ -318,7 +318,7 @@
  body:not(.workspace186) .auth-card input{border:1px solid #ffffff26!important;background:#101011b3!important;box-shadow:inset 0 1px 4px #0003!important;color:#eeedeb!important}
  body:not(.workspace186) #app .auth-card{background-color:#111114cb!important;color:#eeedeb!important}
  /* Preserve semantic fill colors and purpose-built graphics under the glass finish. */
- .workspace186 :is(#app,dialog,.dock186,.top186) button:not(:where(#u134 *),[hidden],.mood186,.swatch184,.avatar52,.grade-circle,.topic109,.pet42day,.metric186,.tile148,.result186,.coreMode184,.chip178,.swatchOption184),body:not(.workspace186) .onboard button{
+ .workspace186 :is(#app,dialog,.dock186,.top186) button:not(:where(#u134 *,.dock186 *,.more148 *,.examShell172 *,.examPanel172 *,.calendar186 *),[hidden],.mood186,.swatch184,.avatar52,.grade-circle,.topic109,.pet42day,.metric186,.tile148,.result186,.coreMode184,.chip178,.swatchOption184),body:not(.workspace186) .onboard button{
   background-image:var(--film189)!important;box-shadow:var(--lens189)!important;border-color:color-mix(in srgb,var(--text186) 17%,transparent)!important;
  }
  .workspace186 #app :is(.metric186,.tile148,.pet42day,.topic109),.workspace186 #nav .route186:hover,.workspace186 #nav button.on,.workspace186 #app .mood186 .face186{box-shadow:var(--lens189)!important}
@@ -331,4 +331,20 @@
  .workspace186 .sliding189.ctabs148::before{display:none!important}
  @media(prefers-reduced-motion:reduce){.nebula189>div{animation:none}.workspace186 .sliding189::after{transition:none}}
  .rm148 .nebula189>div{animation:none}.rm148 .sliding189::after{transition:none}
+}
+
+@layer liquid189 {
+ .workspace186 .dock186{background:color-mix(in srgb,var(--panel186) 58%,transparent)!important;box-shadow:0 3px 14px #0002!important}
+ .workspace186 .dock186 button:not([hidden]),.workspace186 dialog.more148 button:not([hidden]){background-image:none!important;box-shadow:none!important}
+ .workspace186 .dock186 button:not([hidden]){background-color:transparent!important;border-color:transparent!important}
+ .workspace186 .dock186 button:hover,.workspace186 dialog.more148 button:hover{background-color:var(--hover186)!important}
+ .workspace186 dialog.more148{padding:clamp(18px,3vw,32px)!important;max-height:85dvh!important;overflow:auto!important}
+ .workspace186 .more148 .menuGroups148{gap:24px!important}
+ .workspace186 .more148 .menuGroups148 section>div,.workspace186 .more148 .help148>div{gap:8px!important}
+ .workspace186 .more148 [data-go]:not([hidden]){padding:10px 12px!important;min-height:48px!important;background-color:transparent!important}
+ .workspace186 #app :is(.examShell172,.examPanel172,.calendar186) button{background-image:none!important;box-shadow:none!important}
+ .workspace186 #app .calendar186 .row:has(.cal-arrow){display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px!important;align-items:center;text-align:center;margin-bottom:18px!important}
+ .workspace186 #app .cal-arrow{width:44px!important;height:44px!important;padding:0!important}
+ .workspace186 #app .agendaItem188{padding:12px 4px!important;gap:14px!important}
+ .workspace186 #app .greeting190[hidden]{display:none!important}
 }

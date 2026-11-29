@@ -183,6 +183,11 @@
     host.classList.add('nebula189');
     host.append(el('div','cloud189'),el('div','dust189'));
   }
+  let heroClock;
+  function refreshHeroClock(){heroClock?.();}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHeroClock();});
+  window.addEventListener('pageshow',refreshHeroClock);
+  let heroTimer;
   function makeHero(root) {
     const hero=root.querySelector('.greet148');
     const field=el('div','field186');field.setAttribute('aria-hidden','true');root.prepend(field);livingField(field);
@@ -195,27 +200,37 @@
     h.append(el('span','',first?', '+first+'?':'?'));
     const moodsRow=el('div','moods186');
     moodsRow.setAttribute('role','group'); moodsRow.setAttribute('aria-label','Stimmung für heute');
-    const day=ymd();
+    let day=ymd();
     const question=el('div','checkin187');
     question.append(h,moodsRow);
-    const edit=button('',null,()=>{question.hidden=false;edit.hidden=true;moodsRow.querySelector('[aria-pressed=true]')?.focus();},'editMood187');
-    function answered(animate){
-      const value=S.moods186?.[day];
-      if(!Number.isInteger(value)){edit.hidden=true;return;}
-      edit.querySelector('.label186').textContent='Stimmung: '+moods[value]+' · ändern';
-      const finish=()=>{question.hidden=true;edit.hidden=false;if(animate&&edit.isConnected)edit.focus({preventScroll:true});};
-      if(animate&&!RM148()){
-        question.inert=true;
-        const motion=question.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-12px)'}],{duration:280,easing:'ease-in'});
-        motion.finished.then(()=>{question.inert=false;finish();},()=>{question.inert=false;finish();});
-      }else finish();
+    const greeting=el('h1','greeting190');
+    greeting.setAttribute('aria-live','polite');
+    function refresh(){
+      clearTimeout(heroTimer);
+      if(!hero.isConnected){heroClock=null;return;}
+      const now=new Date(), hour=now.getHours();
+      day=ymd(now);
+      const period=hour<5?'Gute Nacht':hour<11?'Guten Morgen':hour<14?'Guten Mittag':hour<18?'Guten Nachmittag':'Guten Abend';
+      const label=period+(first?', '+first:'')+'.';
+      if(greeting.textContent!==label)greeting.textContent=label;
+      date.lastChild.textContent=now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+      question.hidden=Number.isInteger(S.moods186?.[day]);
+      question.inert=question.hidden;
+      greeting.hidden=!question.hidden;
+      Array.from(moodsRow.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(S.moods186?.[day]===i)));
+      const next=new Date(now);next.setHours(hour+1,0,0,0);
+      heroTimer=setTimeout(refresh,next-now);
     }
     moods.forEach((name,i)=>{
       const b=button(name,null,()=>{
         const log=S.moods186 ||= {};
+        if(day!==ymd())refresh();
+        if(Number.isInteger(log[day]))return;
         log[day]=i;
         for(const [k,item] of [...moodsRow.children].entries())item.setAttribute('aria-pressed',String(log[day]===k));
-        save();answered(true);
+        save();question.inert=true;
+        if(RM148())refresh();
+        else question.animate([{opacity:1},{opacity:0,transform:'translateY(-8px)'}],{duration:230,easing:'ease-in'}).finished.then(()=>{if(hero.isConnected)refresh();},()=>{});
       },'mood186');
       const face=el('span','face186'); face.innerHTML=moodFace(i); b.prepend(face);
       b.setAttribute('aria-pressed',String(S.moods186?.[day]===i)); moodsRow.append(b);
@@ -224,7 +239,7 @@
     const section=actions.parentElement;
     actions.className='actions186';
     actions.setAttribute('role','group'); actions.setAttribute('aria-label','Schnellaktionen');
-    hero.append(date,question,edit,actions);answered(false);
+    hero.append(date,question,greeting,actions);heroClock=refresh;refresh();
     section.remove();
     const stats=el('section','metrics186'); stats.setAttribute('aria-label','Dein Lernfortschritt');
     function metric(label,icon,value,unit,action) {
@@ -378,7 +393,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v189';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v190';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });
