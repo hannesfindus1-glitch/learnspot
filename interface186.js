@@ -95,6 +95,14 @@
     section.append(el('h2','railCaption186',label));
     return section;
   }
+  function navSection(label,icon,ids){
+    const section=el('details','community186 navSection194');
+    section.dataset.section=label;
+    const heading=el('summary');
+    heading.append(glyph(icon),el('span','',label),glyph('chevron'));
+    section.append(heading,...ids.map(routeButton));
+    return section;
+  }
   function buildRail() {
     const scroll = rail.querySelector('.railScroll186')?.scrollTop || 0;
     const brand = button('Learnspot',null,()=>{closeDrawer();nav('home');},'brand186');
@@ -102,15 +110,13 @@
     const brandRow = el('div','brandRow186');
     brandRow.append(brand,iconButton('Navigation schließen','close',closeDrawer));
     const body = el('div','railScroll186');
-    const area = group('Arbeitsbereich');
-    ['home','calendar','map','subjects'].forEach(id=>area.append(routeButton(id)));
-    const learning = group('Lernen');
-    ['review','focus','skill99','exam94'].forEach(id=>learning.append(routeButton(id)));
-    const community = el('details','community186');
-    const summary = el('summary');
-    summary.append(glyph('friends'),el('span','','Gemeinsam'),glyph('chevron'));
-    community.append(summary,...['friends','class96','library96'].map(routeButton));
-    const folders = group('Meine Fächer');
+    const expanded=new Set([...rail.querySelectorAll('details[open]')].map(d=>d.dataset.section));
+    const area=group('Arbeitsbereich');
+    ['home','calendar'].forEach(id=>area.append(routeButton(id)));
+    const learning=navSection('Lernen','timer',['review','focus','exam94','skill99']);
+    const knowledge=navSection('Fächer & Wissen','folder',['subjects','map']);
+    const community=navSection('Gemeinsam','friends',['friends','class96','library96']);
+    const folders=group('Meine Fächer');
     const add = iconButton('Fach anlegen','plus',()=>{closeDrawer();nav('subjects');document.getElementById('nf')?.focus();});
     folders.firstChild.append(add);
     S.subjects.forEach((s,i) => {
@@ -122,7 +128,9 @@
       folders.append(b);
     });
     if (!S.subjects.length) folders.append(button('Erstes Fach anlegen','folder',()=>{closeDrawer();nav('subjects');},'folderLink186'));
-    body.append(area,learning,community,folders);
+    knowledge.append(folders);
+    for(const section of [learning,knowledge,community])section.open=expanded.has(section.dataset.section);
+    body.append(area,learning,knowledge,community);
     const foot = el('footer','railFoot186');
     const menu = button('Mehr & Hilfe','more',()=>{closeDrawer();menuEdit();},'menu-plus');
     const footTools = el('div','railFootTools186');
@@ -183,13 +191,14 @@
     host.classList.add('nebula189');
     host.append(el('div','cloud189'),el('div','dust189'));
     // Local offsets in pixels keep the motion small at every viewport size.
-    for(let i=0;i<24;i++){
+    for(let i=0;i<56;i++){
       const point=el('span','grain192');
-      point.style.left=(12+(i*37)%81)+'%';
-      point.style.top=(12+(i*29)%60)+'%';
-      point.style.setProperty('--dx',((i%2?1:-1)*(1+i%3))+'px');
-      point.style.setProperty('--dy',((i%4<2?-1:1)*(1+i%2))+'px');
-      point.style.setProperty('--period',(5+i%5)+'s');
+      point.style.left=(5+(i*37.31)%91)+'%';
+      point.style.top=(9+(i*23.79)%66)+'%';
+      point.style.setProperty('--diameter',(1.6+i%4*.55)+'px');
+      point.style.setProperty('--dx',((i%2?1:-1)*(7+i%8))+'px');
+      point.style.setProperty('--dy',((i%4<2?-1:1)*(4+i%5))+'px');
+      point.style.setProperty('--period',(6+i%6)+'s');
       point.style.setProperty('--phase',-(i*1.37)+'s');
       host.append(point);
     }
@@ -411,7 +420,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v193';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v194';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });

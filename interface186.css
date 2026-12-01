@@ -311,9 +311,9 @@
  .nebula189>div{position:absolute;inset:-8%;pointer-events:none}
  .cloud189{background:url('./assets/field191.webp') center 48% / cover;opacity:.98}
  .dust189{background:url('./assets/dust189.webp') center / cover;opacity:.2;mix-blend-mode:screen}
- .grain192{position:absolute;width:2px;height:2px;border-radius:50%;background:#e7dff4;opacity:.54;pointer-events:none}
+ .grain192{position:absolute;z-index:2;width:var(--diameter);height:var(--diameter);border-radius:50%;background:#dbd1e8;box-shadow:0 0 3px #ab93bd70;opacity:.8;pointer-events:none}
  @media(prefers-reduced-motion:no-preference){
-  body:not(.rm148) .grain192{animation:drift192 var(--period) ease-in-out var(--phase) infinite alternate}
+  body:not(.rm148) .grain192{animation:drift192 var(--period) ease-in-out var(--phase) infinite alternate!important}
  }
  @keyframes drift192{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
  .workspace186 :is(#nav,.dock186,.palette186,.selectPanel183),.workspace186 dialog:not(.drawer186),body:not(.workspace186) #app .auth-card{background:var(--film189),var(--base189)!important;backdrop-filter:blur(24px) saturate(145%)!important;-webkit-backdrop-filter:blur(24px) saturate(145%)!important;box-shadow:var(--lens189),0 12px 30px #0003!important}
@@ -366,8 +366,6 @@
 @layer liquid189 {
  .workspace186 #app .focusPicker193{display:none!important}
  .nebula189::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 68% 47%,#a978be24,transparent 30%),radial-gradient(ellipse at 39% 40%,#77b79d17,transparent 26%);opacity:.28}
- @media(prefers-reduced-motion:no-preference){body:not(.rm148) .nebula189::before{animation:tint193 18s -7s ease-in-out infinite alternate}}
- @keyframes tint193{from{opacity:.18}to{opacity:.84}}
  @media(max-width:760px){
   .workspace186 #app .focusPicker193{display:flex!important;align-items:center;justify-content:space-between;flex-direction:row-reverse;width:100%;min-height:46px;padding:10px 14px!important;text-align:left!important}
   .focusPicker193[aria-expanded=true] .glyph186{transform:rotate(90deg)}
@@ -394,4 +392,19 @@
   .workspace186 #app .progressToggle193[aria-expanded=false]+.metrics186{display:none!important}
   .progressToggle193[aria-expanded=true] .glyph186{transform:rotate(90deg)}
  }
+}
+
+@layer liquid189{
+ .workspace186 #nav .navSection194{margin:0;padding:4px 0;border:0}
+ .workspace186 #nav .navSection194 summary{min-height:42px!important}
+ .workspace186 #nav .navSection194[open] summary{color:var(--text186)!important}
+ .workspace186 #nav .navSection194 .navGroup186{margin-left:12px;border-left:1px solid var(--edge186)}
+ .workspace186 #nav .navSection194 summary .glyph186:last-child{transition:transform .2s ease}
+ @media(prefers-reduced-motion:no-preference){
+  body.workspace186:not(.rm148) #nav .navSection194[open]>.route186,
+  body.workspace186:not(.rm148) #app .focusPicker193[aria-expanded=true]+.selector168,
+  body.workspace186:not(.rm148) #app .progressToggle193[aria-expanded=true]+.metrics186,
+  body.workspace186:not(.rm148) #app .examPanel172:not([hidden]){animation:appear194 .2s ease-out!important}
+ }
+ @keyframes appear194{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 }
