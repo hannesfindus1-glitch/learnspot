@@ -362,3 +362,36 @@
   .workspace186 #app .hero186 .actions186 button:first-child{grid-column:1/-1}
  }
 }
+
+@layer liquid189 {
+ .workspace186 #app .focusPicker193{display:none!important}
+ .nebula189::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 68% 47%,#a978be24,transparent 30%),radial-gradient(ellipse at 39% 40%,#77b79d17,transparent 26%);opacity:.28}
+ @media(prefers-reduced-motion:no-preference){body:not(.rm148) .nebula189::before{animation:tint193 18s -7s ease-in-out infinite alternate}}
+ @keyframes tint193{from{opacity:.18}to{opacity:.84}}
+ @media(max-width:760px){
+  .workspace186 #app .focusPicker193{display:flex!important;align-items:center;justify-content:space-between;flex-direction:row-reverse;width:100%;min-height:46px;padding:10px 14px!important;text-align:left!important}
+  .focusPicker193[aria-expanded=true] .glyph186{transform:rotate(90deg)}
+  .workspace186 #app .focusPicker193[aria-expanded=false]+.selector168{display:none!important}
+  .workspace186 #app .focus168:has(.focusPicker193){display:flex!important;flex-direction:column!important;gap:14px!important}
+  .workspace186 #app .focus168>*{width:100%;min-width:0!important;box-sizing:border-box}
+  .workspace186 #app .focus168 .selector168.stack148{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;max-width:100%;margin:0!important}
+  .workspace186 #app .focus168 .selector168.stack148>button:not([hidden]){min-height:48px!important;height:auto!important;flex:none!important;opacity:1!important;transform:none!important}
+  .workspace186 #app .methodFilters186{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .workspace186 #app .methodFilters186 button{min-height:40px!important}
+  .workspace186 #app .methodPanel168,.workspace186 #app .session173{min-width:0!important;max-width:100%;box-sizing:border-box}
+  .workspace186 #app .methodPanel168 :is(input,textarea,select),.workspace186 #app .session173 textarea{max-width:100%;box-sizing:border-box}
+  .workspace186 #app .focusArt170{display:none!important}
+  .workspace186:not([data-view148=map]) .tools186 button[aria-label="Suche öffnen"],.workspace186 .trail186>span:not(.glyph186),.workspace186 .trail186>i{display:none!important}
+  .workspace186 #nav .route186,.workspace186 #nav .folderLink186{min-height:41px!important}
+  .workspace186 #app :is(.settingsPanels186,.sourceGrid188,.profileOverview173,.chatLayout82,.calendar186)>*{min-width:0;overflow-wrap:break-word}
+ }
+}
+
+@layer liquid189{
+ .workspace186 #app .progressToggle193{display:none!important}
+ @media(max-width:760px){
+  .workspace186 #app .progressToggle193{display:flex!important;align-items:center;justify-content:space-between;flex-direction:row-reverse;min-height:44px;padding:8px 14px!important}
+  .workspace186 #app .progressToggle193[aria-expanded=false]+.metrics186{display:none!important}
+  .progressToggle193[aria-expanded=true] .glyph186{transform:rotate(90deg)}
+ }
+}

@@ -280,7 +280,14 @@
     const level=metric('Dein Level','layers',String(xp.level),'',()=>document.getElementById('xpDock114')?.click());
     const xpBar=el('span','xpBar186');const bar=el('i');bar.style.width=xp.pct+'%';xpBar.append(bar);
     level.append(xpBar,el('small','metricSub186',xp.toNext.toLocaleString('de-DE')+' XP bis Level '+(xp.level+1)));
-    root.querySelector('.stats148')?.remove();hero.after(stats);
+    root.querySelector('.stats148')?.remove();
+    stats.id='progressMetrics193';
+    const progress=button('Lernfortschritt','chevron',()=>{
+      progress.setAttribute('aria-expanded',String(progress.getAttribute('aria-expanded')!=='true'));
+    },'progressToggle193');
+    progress.setAttribute('aria-controls',stats.id);
+    progress.setAttribute('aria-expanded','false');
+    hero.after(progress,stats);
     const grid=root.querySelector('.tgrid148');
     if(grid){
       grid.querySelector('#tasksT148').textContent='Deine Termine';
@@ -404,13 +411,33 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v192';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v193';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });
   post148('focus',a=>{
     const methods=a.querySelector('.selector168');
     if(!methods)return;
+    methods.id='focusMethods193';
+    const picker=button('Methode wählen','chevron',()=>{
+      const open=picker.getAttribute('aria-expanded')!=='true';
+      picker.setAttribute('aria-expanded',String(open));
+    },'focusPicker193');
+    picker.setAttribute('aria-controls',methods.id);
+    picker.setAttribute('aria-expanded','false');
+    methods.before(picker);
+    function showSelection(){
+      const name=methods.querySelector(':scope > button.on b')?.textContent;
+      picker.querySelector('.label186').textContent=name?'Methode · '+name:'Methode wählen';
+    }
+    methods.addEventListener('click',e=>{
+      const choice=e.target.closest('button');
+      if(choice?.parentElement!==methods)return;
+      showSelection();
+      picker.setAttribute('aria-expanded','false');
+      if(picker.offsetWidth)picker.focus({preventScroll:true});
+    });
+    showSelection();
     const labels=['Alle','Zeitstruktur','Lerntechnik','Eigene'];
     const groups={rhythm:1,depth:1,flow:1,recall:2,explain:2,write:2,mix:2,repeat:2,adaptive:3,custom:3};
     const bar=el('div','methodFilters186');
