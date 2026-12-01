@@ -112,8 +112,8 @@
     const body = el('div','railScroll186');
     const expanded=new Set([...rail.querySelectorAll('details[open]')].map(d=>d.dataset.section));
     const area=group('Arbeitsbereich');
-    ['home','calendar'].forEach(id=>area.append(routeButton(id)));
-    const learning=navSection('Lernen','timer',['review','focus','exam94','skill99']);
+    ['home','review','focus','calendar'].forEach(id=>area.append(routeButton(id)));
+    const learning=navSection('Lernwerkzeuge','layers',['exam94','skill99']);
     const knowledge=navSection('Fächer & Wissen','folder',['subjects','map']);
     const community=navSection('Gemeinsam','friends',['friends','class96','library96']);
     const folders=group('Meine Fächer');
@@ -246,6 +246,14 @@
     });
     const actions=root.querySelector('.quick148');
     const section=actions.parentElement;
+    const practice=actions.querySelector('[onclick*="review"]');
+    if(practice){
+      practice.querySelector('span:last-child').textContent='Jetzt üben';
+      practice.classList.add('primary196');
+      actions.prepend(practice);
+    }
+    actions.querySelector('[onclick*="calendar"]')?.remove();
+    actions.querySelector('[onclick*="subjects"]')?.remove();
     actions.className='actions186';
     actions.setAttribute('role','group'); actions.setAttribute('aria-label','Schnellaktionen');
     hero.append(date,question,greeting,actions);heroClock=refresh;refresh();
@@ -409,7 +417,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v195';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v196';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });
