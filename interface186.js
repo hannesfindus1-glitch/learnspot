@@ -189,19 +189,8 @@
   }
   function livingField(host){
     host.classList.add('nebula189');
-    host.append(el('div','cloud189'),el('div','dust189'));
-    // Local offsets in pixels keep the motion small at every viewport size.
-    for(let i=0;i<56;i++){
-      const point=el('span','grain192');
-      point.style.left=(5+(i*37.31)%91)+'%';
-      point.style.top=(9+(i*23.79)%66)+'%';
-      point.style.setProperty('--diameter',(1.6+i%4*.55)+'px');
-      point.style.setProperty('--dx',((i%2?1:-1)*(7+i%8))+'px');
-      point.style.setProperty('--dy',((i%4<2?-1:1)*(4+i%5))+'px');
-      point.style.setProperty('--period',(6+i%6)+'s');
-      point.style.setProperty('--phase',-(i*1.37)+'s');
-      host.append(point);
-    }
+    const wave=el('div','cloud189');
+    host.append(wave);
   }
   let heroClock;
   function refreshHeroClock(){heroClock?.();}
@@ -420,7 +409,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v194';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v195';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });
