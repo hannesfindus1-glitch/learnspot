@@ -57,16 +57,8 @@ function cls(){
     const ev=$(hub,'#events96');if(ev)eventRows(ev);
     const code=$(hub,'.code148');if(code&&!code.dataset.e178){code.dataset.e178='1';code.title='Zum Kopieren tippen';code.style.setProperty('--h',h);code.addEventListener('click',()=>{try{navigator.clipboard.writeText(code.textContent.trim()).then(()=>window.toast&&toast('Code kopiert'))}catch(e){}})}}
 }
-/* Akzentfarbe: neutrale Themes bekommen das macOS-Blau, farbige Themes behalten ihre Akzentfarbe */
-function accent(){const cs=getComputedStyle(document.body),theme=document.body.dataset.theme||'dark',root=document.documentElement.style;
-  let raw=cs.getPropertyValue('--banner-accent71').trim();
-  if(theme==='dark'||!/^#[0-9a-f]{6}$/i.test(raw)){raw=theme==='light'?'#645b52':'#ded6ca'}
-  if(theme==='light')raw='#62584f';
-  const v=parseInt(raw.slice(1),16),r=v>>16&255,g=v>>8&255,b=v&255;
-  root.setProperty('--m-acc',raw);root.setProperty('--m-acc-ink',(.299*r+.587*g+.114*b)>150?'#171514':'#fff');
-}
 let raf=0;function run(){raf=0;const v=window.V&&V.view;try{if(v==='library96')lib();else if(v==='class96')cls()}catch(e){console.warn('design178',e)}}
-function boot(){accent();new MutationObserver(accent).observe(document.body,{attributes:true,attributeFilter:['data-theme','style']});const app=document.getElementById('app');if(!app)return;new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(run)}).observe(app,{childList:true,subtree:true});
+function boot(){const app=document.getElementById('app');if(!app)return;new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(run)}).observe(app,{childList:true,subtree:true});
   addEventListener('resize',()=>{const t=$(document,'.ctabs148');if(t)slider(t,false)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const t=$(document,'.ctabs148');if(t)slider(t,false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

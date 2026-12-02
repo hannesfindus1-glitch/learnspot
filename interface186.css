@@ -1,4 +1,4 @@
-@layer studio196, liquid189, workspace-interface;
+@layer terminal197, studio196, liquid189, workspace-interface;
 /* Scoped precedence over the legacy release styles (including their unlayered !important declarations). */
 @layer workspace-interface {
   body {
@@ -460,7 +460,7 @@
  .workspace186 #app .sprint196 h2{color:#fafcf8!important;font-size:clamp(32px,4.4vw,70px)!important;font-weight:550!important;letter-spacing:-.075em!important;line-height:1!important;margin:12px 0 10px!important}
  .workspace186 #app .sprint196 p{color:#d5d9d4!important;max-width:42ch;line-height:1.55!important;margin:0 0 20px!important}
  .over196,.meta196,.topicCount196,.status196>span{font:500 11px/1.5 var(--mono196);letter-spacing:.045em}
- .sprint196 .over196{color:#b5ed83}
+ .sprint196 .over196{color:var(--signal196)}
  .status196,.catalogHead196,.controls196,.topicFoot196,.meta196,.sessionHead196{display:flex;align-items:center;justify-content:space-between;gap:12px}
  .status196{min-height:38px;padding:8px 3px;color:var(--muted186)}
  .catalogHead196{margin:24px 0 12px;flex-wrap:wrap}

@@ -300,7 +300,18 @@ S.globalNotes=S.globalNotes||[];S.globalLinks=S.globalLinks||[];S.profile=S.prof
 S.onboarded=!!S.onboarded; S.rewards=S.rewards||{count:0,admin:false}; S.profile.frame=S.profile.frame||"none"; S.rewards.claimed=S.rewards.claimed||REWARDS_LEGACY();
 ['pet','starterPet','petXP','petCustom','petUntil'].forEach(function(k){delete S.profile[k]}); S.rewards.claimed=S.rewards.claimed.filter(function(id){return !['cat','dog','blob','ufo','ghost','mochi'].includes(id)}); save(); S.profile.status=S.profile.status||"online";
 if(S.profile.status!=="offline"&&S.profile.status!=="abwesend")S.profile.status="online";
-function applyTheme(){var t=S.settings.theme||"dark";if(t==="system")t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.body.setAttribute("data-theme",t)}
+function applyTheme(){
+  const choice=S.settings.theme||'dark';
+  const theme=choice==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):choice;
+  const preset=(THEMES||[]).find(row=>row[0]===theme);
+  const reward=(REWARDS||[]).find(row=>row[0]==='theme'&&row[1]===theme);
+  document.body.dataset.theme=theme;
+  document.body.style.setProperty('--ui-accent',preset?.[2]||reward?.[3]||'#b5ed83');
+  document.body.style.setProperty('--ui-accent-ink',theme==='light'?'#ffffff':'#09100c');
+}
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{
+  if(S.settings?.theme==='system')applyTheme();
+});
 function save(){if(accountReady&&accountUser){try{localStorage.setItem("learnspot-account-"+accountUser.id,JSON.stringify(S));}catch(e){} queueSync();}}
 var V={view:"home",sid:null,tab:"notes",tm:null,card:null,show:false,dur:25,pend:[],docs:[],filter:"all",selectedGlobal:null,mapDraft:null,connectMode:false,linkStart:null,panX:0,panY:0,mapZoom:1,panDrag:null};
 function subj(){return S.subjects.find(function(s){return s.id===V.sid})}
@@ -527,7 +538,7 @@ function setProfileImage(input){if(!input.files||!input.files[0])return;readImg(
 function addFriend(){var n=val('friendName').trim();if(!n)return;if(S.friends.some(function(x){return x.toLowerCase()===n.toLowerCase()})){alert('Dieser Name ist schon in deiner Freundesliste.');return}S.friends.push(n);save();render()}
 function removeFriend(i){if(i>=0&&i<S.friends.length){S.friends.splice(i,1);save();render()}}
 
-var THEMES=[["dark","Noir","#171717"],["light","Cloud","#f1f1f1"],["ocean","Ocean","#79b8f5"],["sage","Sage","#9bbda6"],["lavender","Lilac","#b9a3e8"],["sand","Sand","#d5b58b"],["system","Auto","linear-gradient(135deg,#eee 50%,#222 50%)"]];
+var THEMES=[["dark","Noir","#b5ed83"],["light","Cloud","#374151"],["ocean","Ocean","#73baff"],["sage","Sage","#9bbda6"],["lavender","Lilac","#ba9bff"],["sand","Sand","#d5b58b"],["system","Auto","linear-gradient(135deg,#eee 50%,#222 50%)"]];
 var REWARDS=[['frame','silver','Silver','#aeb9c7',10],['theme','dusk','Dusk','#d6a3a9',25],['frame','gold','Gold','#dfb65e',50],['theme','mint','Mint','#88c9b6',75],['frame','aurora','Aurora','linear-gradient(135deg,#a5b4fc,#79d8bc,#e7a9d4)',100],['theme','ember','Ember','#e3a477',150],['frame','nebula','Nebula','#815ee8',35],['frame','saturn','Saturn','#e5b97a',60],['frame','eclipse','Eclipse','#ff9966',125],['frame','comet','Comet','#66d9ff',180],['frame','void','Void','#a48aff',250],['frame','supernova','Supernova','#ffba69',350]];
 function REWARDS_LEGACY(){return [S.profile.frame,S.settings.theme].filter(function(x){return ['silver','gold','aurora','dusk','mint','ember'].includes(x)})}
 function availableRewards(){return REWARDS}
@@ -538,7 +549,12 @@ function rewardPreview(r){return '<span class="reward-preview '+(r[0]==='frame'?
 function claimReward(id){var r=REWARDS.find(function(x){return x[1]===id});if(!r||!eligible(r)||unlocked(r))return;S.rewards.claimed.push(id);save();render();var el=document.createElement('div');el.className='claim-overlay';el.innerHTML='<section class="card claim-box" role="dialog" aria-modal="true" aria-label="Belohnung erhalten"><div class="claim-confetti">'+Array.from({length:32},function(_,i){var a=i*2.399;return '<i style="--x:'+Math.round(Math.cos(a)*(90+i*4))+'px;--y:'+Math.round(Math.sin(a)*(90+i*4))+'px;--r:'+(i*75)+'deg;--c:'+['#dfb65e','#a5b4fc','#79d8bc','#e7a9d4'][i%4]+'"></i>'}).join('')+'</div><p class="mute">NEUE BELOHNUNG</p><h1>'+r[2]+'</h1>'+rewardPreview(r)+'<p>Du hast dir '+(r[0]==='frame'?'einen Profilrahmen':'ein neues Design')+' verdient!</p><button class="p" id="claimApply">Jetzt ausrüsten</button><button id="claimClose">Weiter sammeln</button></section>';document.body.appendChild(el);el.querySelector('#claimApply').onclick=function(){el.remove();applyReward(r[0],r[1])};el.querySelector('#claimClose').onclick=function(){el.remove()};el.querySelector('#claimApply').focus();el.addEventListener('keydown',function(e){if(e.key==='Escape')el.remove();if(e.key==='Tab'){e.preventDefault();(document.activeElement.id==='claimApply'?el.querySelector('#claimClose'):el.querySelector('#claimApply')).focus()}})}
 function frameColor(){var r=REWARDS.find(function(r){return r[0]==='frame'&&r[1]===S.profile.frame&&unlocked(r)});return r?r[3]:'transparent'}
 function themeList(){return THEMES.concat(REWARDS.filter(function(r){return r[0]==='theme'&&unlocked(r)}).map(function(r){return [r[1],r[2],r[3]]}))}
-function themeChoices(){return '<div id="themePicker"><select aria-label="Farbschema" onchange="setTheme184(this.value)">'+themeList().map(function(t){return '<option value="'+esc(t[0])+'" data-swatch="'+esc(t[2])+'"'+(S.settings.theme===t[0]?' selected':'')+'>'+esc(t[1])+'</option>'}).join('')+'</select></div>'}
+function themeChoices(){
+  const selected=S.settings.theme||'dark';
+  return '<fieldset id="themePicker" class="themePalette197"><legend class="sr148">Farbschema</legend>'+themeList().map(([id,name,color])=>
+    '<label><input type="radio" name="theme197" value="'+esc(id)+'" onchange="setTheme184(this.value)"'+(selected===id?' checked':'')+'><span class="themeChoice197"><i style="background:'+esc(color)+'"></i>'+esc(name)+'</span></label>'
+  ).join('')+'</fieldset>';
+}
 function setTheme184(id){if(!themeList().some(t=>t[0]===id))return;S.settings.theme=id;save();applyTheme()}
 function toggleThemes(el){var g=el.nextElementSibling;if(g){g.hidden=!g.hidden;el.setAttribute('aria-expanded',String(!g.hidden))}}
 function chooseTheme(el){setTheme184(el.dataset.themeId)}
@@ -1441,6 +1457,8 @@ body #app #u134 .topicRow185{display:flex!important;align-items:center!important
 <script src="./topics196.js"></script>
 <script src="./audio196.js"></script>
 <script src="./studio196.js"></script>
+<link rel="stylesheet" href="./terminal197.css">
+<script src="./terminal197.js"></script>
 <script src="./search186.js"></script>
 <script src="./controls189.js"></script>
 </body>

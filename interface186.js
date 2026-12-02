@@ -33,8 +33,7 @@
   const mark = () => {
     const span = el('span', 'mark186');
     span.setAttribute('aria-hidden','true');
-    span.innerHTML = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65">' +
-      [0,45,90,135].map(a => '<ellipse cx="16" cy="16" rx="5.4" ry="13" transform="rotate('+a+' 16 16)"/>').join('')+'</svg>';
+    span.innerHTML = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 22 13 10h5l-8 12H5Zm10 0 8-12h5l-8 12h-5Z" fill="currentColor"/></svg>';
     return span;
   };
   const routes = new Map(menuItems().map(([id, label, icon]) =>
@@ -114,7 +113,7 @@
     const area=group('Arbeitsbereich');
     ['home','review','focus','calendar'].forEach(id=>area.append(routeButton(id)));
     const learning=navSection('Lernwerkzeuge','layers',['exam94','skill99']);
-    const knowledge=navSection('Fächer & Wissen','folder',['subjects','map']);
+    const knowledge=navSection('Fachwissen','folder',['subjects','map']);
     const community=navSection('Gemeinsam','friends',['friends','class96','library96']);
     const folders=group('Meine Fächer');
     const add = iconButton('Fach anlegen','plus',()=>{closeDrawer();nav('subjects');document.getElementById('nf')?.focus();});
@@ -417,7 +416,7 @@
     }
     show();search?.addEventListener('input',()=>{show();const empty=a.querySelector('.settingsSearch173 p');if(empty)empty.hidden=cards.some(c=>!c.hidden);});
     for(const p of a.querySelectorAll('p.mute')){
-      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v196';
+      if(p.textContent.startsWith('Learnspot v'))p.textContent='Learnspot v197';
       if(p.textContent.startsWith('Häufig genutzte Einstellungen'))p.remove();
     }
   });
